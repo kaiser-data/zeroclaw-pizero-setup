@@ -191,6 +191,7 @@ timeout_secs = 120
 enabled = true
 bot_token = "$TELEGRAM_BOT_TOKEN"
 rich_messages = true
+stream_mode = "multi_message"     # with "off", text written before a tool call never arrives
 
 [peer_groups.telegram_pizero]
 channel = "telegram.pizero"

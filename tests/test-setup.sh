@@ -48,6 +48,7 @@ t_voice_on() {
   run voice_on "${ok[@]}" VOICE=yes
   toml voice_on 'd["agents"]["flpr"]["transcription_provider"]=="groq.voice" and d["transcription"]["enabled"] and d["providers"]["transcription"]["groq"]["voice"]["api_key"]=="gsk_test"'
   toml voice_on 'd["peer_groups"]["telegram_pizero"]["external_peers"]==["42"] and "shell" not in d["risk_profiles"]["chat"]["allowed_tools"]'
+  toml voice_on 'd["channels"]["telegram"]["pizero"]["stream_mode"]=="multi_message"'
   [ "$(cat "$work/voice_on/.free-llm-proxy-router/.env")" = GROQ_API_KEY=gsk_test ]
   private "$work/voice_on/.zeroclaw/config.toml"; private "$work/voice_on/.free-llm-proxy-router/.env"
   [ -x "$work/voice_on/bin/zeroclaw" ]; [ -f "$work/voice_on/opt/configs/catalog.json" ]

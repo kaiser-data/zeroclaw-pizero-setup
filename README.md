@@ -105,6 +105,7 @@ api_key = "gsk_..."
 |---|---|
 | The bot does not answer | `journalctl -u zeroclaw -n 30`. Check your user ID and token |
 | The bot answers only sometimes | A second program uses the same bot token. Telegram allows one per token |
+| The bot only says "saved to memory" | `stream_mode` is off. Put `stream_mode = "multi_message"` under `[channels.telegram.pizero]` |
 | Voice messages are ignored | Voice is off. ZeroClaw then drops them without a message |
 | A picture arrives as a link | Telegram could not load that address, so ZeroClaw sent the link |
 | `needs the 64-bit Raspberry Pi OS` | Reinstall with the 64-bit image |
